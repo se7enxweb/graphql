@@ -12,7 +12,7 @@
     "replace": {
         "ezsystems/ezplatform-graphql": "*",
         "bdunogier/ezplatform-graphql-bundle": "self.version",
-        "ibexa/graphql": "*"
+        "ibexa/graphql": "^6.0"
     },
     "require": {
         "php": ">=8.4",
