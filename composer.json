@@ -1,5 +1,5 @@
 {
-    "name": "ibexa/graphql",
+    "name": "se7enxweb/graphql",
     "description": "GraphQL server for Ibexa",
     "type": "ibexa-bundle",
     "license": "(GPL-2.0-only or proprietary)",
@@ -11,10 +11,11 @@
     ],
     "replace": {
         "ezsystems/ezplatform-graphql": "*",
-        "bdunogier/ezplatform-graphql-bundle": "self.version"
+        "bdunogier/ezplatform-graphql-bundle": "self.version",
+        "ibexa/graphql": "*"
     },
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "ext-dom": "*",
         "erusev/parsedown": "^1.7",
         "ibexa/admin-ui": "~6.0.x-dev",
