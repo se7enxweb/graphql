@@ -83,5 +83,7 @@
             "@test-phpunit"
         ],
         "phpstan": "phpstan analyse"
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
