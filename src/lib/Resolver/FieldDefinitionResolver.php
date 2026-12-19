@@ -8,21 +8,26 @@
 namespace Ibexa\GraphQL\Resolver;
 
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 /**
  * @internal
  */
-class FieldDefinitionResolver
+class FieldDefinitionResolver implements QueryInterface
 {
-    public function resolveFieldDefinitionName(FieldDefinition $fieldDefinition, $args)
-    {
+    public function resolveFieldDefinitionName(
+        FieldDefinition $fieldDefinition,
+        $args
+    ) {
         $languageCode = isset($args['language']) ? $args['language'] : null;
 
         return $fieldDefinition->getName($languageCode);
     }
 
-    public function resolveFieldDefinitionDescription(FieldDefinition $fieldDefinition, $args)
-    {
+    public function resolveFieldDefinitionDescription(
+        FieldDefinition $fieldDefinition,
+        $args
+    ) {
         $languageCode = isset($args['language']) ? $args['language'] : null;
 
         return $fieldDefinition->getDescription($languageCode);

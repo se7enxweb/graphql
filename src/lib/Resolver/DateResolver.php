@@ -8,14 +8,17 @@
 namespace Ibexa\GraphQL\Resolver;
 
 use DateTime;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 /**
  * @internal
  */
-class DateResolver
+class DateResolver implements QueryInterface
 {
-    public function resolveDateToFormat($date, $args)
-    {
+    public function resolveDateToFormat(
+        $date,
+        $args
+    ) {
         if (!$date instanceof DateTime) {
             return null;
         }

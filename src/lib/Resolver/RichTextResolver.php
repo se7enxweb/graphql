@@ -10,28 +10,31 @@ namespace Ibexa\GraphQL\Resolver;
 use DOMDocument;
 use Ibexa\Contracts\FieldTypeRichText\RichText\Converter;
 use Ibexa\Contracts\FieldTypeRichText\RichText\Converter as RichTextConverterInterface;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 /**
  * @internal
  */
-class RichTextResolver
+class RichTextResolver implements QueryInterface
 {
     private Converter $richTextConverter;
 
     private Converter $richTextEditConverter;
 
-    public function __construct(RichTextConverterInterface $richTextConverter, RichTextConverterInterface $richTextEditConverter)
-    {
+    public function __construct(
+        RichTextConverterInterface $richTextConverter,
+        RichTextConverterInterface $richTextEditConverter
+    ) {
         $this->richTextConverter = $richTextConverter;
         $this->richTextEditConverter = $richTextEditConverter;
     }
 
-    public function xmlToHtml5(DOMDocument $document): string|false
+    public function xmlToHtml5(DOMDocument $document): string | false
     {
         return $this->richTextConverter->convert($document)->saveHTML();
     }
 
-    public function xmlToHtml5Edit(DOMDocument $document): string|false
+    public function xmlToHtml5Edit(DOMDocument $document): string | false
     {
         return $this->richTextEditConverter->convert($document)->saveHTML();
     }

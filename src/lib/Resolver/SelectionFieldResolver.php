@@ -11,11 +11,12 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
 use Ibexa\GraphQL\DataLoader\ContentTypeLoader;
 use Ibexa\GraphQL\Value\Field;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 /**
  * @internal
  */
-class SelectionFieldResolver
+class SelectionFieldResolver implements QueryInterface
 {
     private ContentTypeLoader $contentTypeLoader;
 
@@ -25,8 +26,10 @@ class SelectionFieldResolver
         $this->contentTypeLoader = $contentTypeLoader;
     }
 
-    public function resolveSelectionFieldValue(?Field $field, Content $content)
-    {
+    public function resolveSelectionFieldValue(
+        ?Field $field,
+        Content $content
+    ) {
         if ($field === null || empty($field->value->selection)) {
             return null;
         }
@@ -55,8 +58,11 @@ class SelectionFieldResolver
      *
      * @return array
      */
-    private function getOptions(Content $content, Field $field, FieldDefinition $fieldDefinition)
-    {
+    private function getOptions(
+        Content $content,
+        Field $field,
+        FieldDefinition $fieldDefinition
+    ) {
         $fieldSettings = $fieldDefinition->getFieldSettings();
 
         if (isset($fieldSettings['multilingualOptions'])) {

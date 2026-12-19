@@ -2,7 +2,7 @@
     "name": "ibexa/graphql",
     "description": "GraphQL server for Ibexa",
     "type": "ibexa-bundle",
-    "license": "GPL-2.0-only",
+    "license": "(GPL-2.0-only or proprietary)",
     "authors": [
         {
             "name": "Bertrand Dunogier",
@@ -23,19 +23,20 @@
         "ibexa/rest": "~5.0.x-dev",
         "lexik/jwt-authentication-bundle": "^2.8",
         "overblog/graphql-bundle": "^1.6.0",
-        "symfony/config": "^7.3",
-        "symfony/console": "^7.3",
-        "symfony/dependency-injection": "^7.3",
-        "symfony/filesystem": "^7.3",
-        "symfony/http-foundation": "^7.3",
-        "symfony/http-kernel": "^7.3",
-        "symfony/serializer": "^7.3",
-        "symfony/yaml": "^7.3"
+        "symfony/config": "^7.4",
+        "symfony/console": "^7.4",
+        "symfony/dependency-injection": "^7.4",
+        "symfony/filesystem": "^7.4",
+        "symfony/http-foundation": "^7.4",
+        "symfony/http-kernel": "^7.4",
+        "symfony/serializer": "^7.4",
+        "symfony/yaml": "^7.4"
     },
     "require-dev": {
-        "ibexa/code-style": "~2.0.0",
+        "ibexa/code-style": "~2.3.1",
         "ibexa/content-forms": "~5.0.x-dev",
         "ibexa/design-engine": "~5.0.x-dev",
+        "ibexa/doctrine-migrations": "~5.0.x-dev",
         "ibexa/doctrine-schema": "~5.0.x-dev",
         "ibexa/http-cache": "~5.0.x-dev",
         "ibexa/notifications": "~5.0.x-dev",
@@ -45,10 +46,12 @@
         "ibexa/user": "~5.0.x-dev",
         "mikey179/vfsstream": "^1.6",
         "overblog/graphiql-bundle": "^1.0",
-        "phpspec/phpspec": "^7.1",
+        "phpspec/phpspec": "^7.1 || ^8.0",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
-        "phpstan/phpstan-symfony": "^2.0"
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^9.6",
+        "symfony/phpunit-bridge": "^7.4"
     },
     "autoload": {
         "psr-4": {
@@ -79,7 +82,12 @@
     "scripts": {
         "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots",
         "check-cs": "@fix-cs --dry-run",
-        "test": "phpspec run --format=pretty",
+        "test-phpspec": "phpspec run --format=pretty",
+        "test-phpunit": "phpunit -c phpunit.xml.dist",
+        "test": [
+            "@test-phpspec",
+            "@test-phpunit"
+        ],
         "phpstan": "phpstan analyse"
     }
 }
