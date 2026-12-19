@@ -10,25 +10,28 @@ namespace Ibexa\GraphQL\Resolver;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentTypeGroup;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 use Overblog\GraphQLBundle\Resolver\TypeResolver;
 
 /**
  * @internal
  */
-class ContentTypeResolver
+class ContentTypeResolver implements QueryInterface
 {
     private ContentTypeService $contentTypeService;
 
     private TypeResolver $typeResolver;
 
-    public function __construct(TypeResolver $typeResolver, ContentTypeService $contentTypeService)
-    {
+    public function __construct(
+        TypeResolver $typeResolver,
+        ContentTypeService $contentTypeService
+    ) {
         $this->typeResolver = $typeResolver;
         $this->contentTypeService = $contentTypeService;
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType[]
+     * @return ContentType[]
      */
     public function resolveContentTypesFromGroup($args)
     {

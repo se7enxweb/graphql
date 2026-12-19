@@ -667,12 +667,6 @@ parameters:
 			path: src/lib/Resolver/ImageFieldResolver.php
 
 		-
-			message: '#^Variable \$field might not be defined\.$#'
-			identifier: variable.undefined
-			count: 3
-			path: src/lib/Resolver/ImageFieldResolver.php
-
-		-
 			message: '#^Method Ibexa\\GraphQL\\Resolver\\ItemResolver\:\:resolveItem\(\) has parameter \$args with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -1403,12 +1397,6 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Schema/Worker.php
-
-		-
-			message: '#^Cannot cast object to string\.$#'
-			identifier: cast.string
-			count: 1
-			path: src/lib/Value/ContentFieldValue.php
 
 		-
 			message: '#^Property Ibexa\\GraphQL\\Value\\ContentFieldValue\:\:\$contentTypeId has no type specified\.$#'

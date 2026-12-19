@@ -14,11 +14,12 @@ use Ibexa\Contracts\Core\Repository\Values\Content\ContentInfo;
 use Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectState;
 use Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectStateGroup;
 use Overblog\GraphQLBundle\Definition\Argument;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 /**
  * @internal
  */
-class ObjectStateResolver
+class ObjectStateResolver implements QueryInterface
 {
     private ObjectStateService $objectStateService;
 
@@ -37,7 +38,7 @@ class ObjectStateResolver
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectState[]
+     * @return ObjectState[]
      */
     public function resolveObjectStatesByGroup(ObjectStateGroup $objectStateGroup): array
     {
@@ -45,7 +46,7 @@ class ObjectStateResolver
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectState[]
+     * @return ObjectState[]
      */
     public function resolveObjectStatesByGroupId(Argument $args): array
     {
@@ -59,7 +60,7 @@ class ObjectStateResolver
     }
 
     /**
-     * @return \Ibexa\Contracts\Core\Repository\Values\ObjectState\ObjectState[]
+     * @return ObjectState[]
      */
     public function resolveObjectStateByContentInfo(ContentInfo $contentInfo): array
     {

@@ -7,18 +7,20 @@
 
 namespace Ibexa\GraphQL\Resolver;
 
+use Ibexa\GraphQL\Mapper\ImageAssetMapperStrategyInterface;
 use Ibexa\GraphQL\Value\Field;
+use Overblog\GraphQLBundle\Definition\Resolver\QueryInterface;
 
 /**
  * @internal
  */
-class ImageAssetFieldResolver
+class ImageAssetFieldResolver implements QueryInterface
 {
-    /** @var iterable<\Ibexa\GraphQL\Mapper\ImageAssetMapperStrategyInterface> */
+    /** @var iterable<ImageAssetMapperStrategyInterface> */
     private iterable $strategies;
 
     /**
-     * @param iterable<\Ibexa\GraphQL\Mapper\ImageAssetMapperStrategyInterface> $strategies
+     * @param iterable<ImageAssetMapperStrategyInterface> $strategies
      */
     public function __construct(iterable $strategies = [])
     {
