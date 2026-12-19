@@ -26,7 +26,7 @@ class IbexaGraphQLExtension extends Extension implements PrependExtensionInterfa
 
     private const SCHEMA_DIR_PATH = '/config/graphql/types';
     private const IBEXA_SCHEMA_DIR_PATH = '/ibexa';
-    private const PACKAGE_DIR_PATH = '/vendor/ibexa/graphql';
+    private const PACKAGE_DIR_PATH = '/vendor/se7enxweb/graphql';
     private const PACKAGE_SCHEMA_DIR_PATH = '/src/bundle/Resources/config/graphql';
     private const FIELDS_DEFINITION_FILE_NAME = 'Field.types.yaml';
 

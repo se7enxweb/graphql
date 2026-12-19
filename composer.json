@@ -1,5 +1,5 @@
 {
-    "name": "ibexa/graphql",
+    "name": "se7enxweb/graphql",
     "description": "GraphQL server for Ibexa",
     "type": "ibexa-bundle",
     "license": "(GPL-2.0-only or proprietary)",
@@ -10,40 +10,23 @@
         }
     ],
     "replace": {
+        "bdunogier/ezplatform-graphql-bundle": "self.version",
         "ezsystems/ezplatform-graphql": "*",
-        "bdunogier/ezplatform-graphql-bundle": "self.version"
+        "ibexa/graphql": "self.version"
     },
     "require": {
-        "php": " >=8.3",
+        "php": ">=8.3 <8.8",
         "ext-dom": "*",
         "erusev/parsedown": "^1.7",
-        "ibexa/admin-ui": "~5.0.x-dev",
-        "ibexa/core": "~5.0.x-dev",
-        "ibexa/fieldtype-richtext": "~5.0.x-dev",
-        "ibexa/rest": "~5.0.x-dev",
         "lexik/jwt-authentication-bundle": "^2.8",
         "overblog/graphql-bundle": "^1.6.0",
-        "symfony/config": "^7.4",
-        "symfony/console": "^7.4",
-        "symfony/dependency-injection": "^7.4",
-        "symfony/filesystem": "^7.4",
-        "symfony/http-foundation": "^7.4",
-        "symfony/http-kernel": "^7.4",
-        "symfony/serializer": "^7.4",
-        "symfony/yaml": "^7.4"
+        "se7enxweb/admin-ui": "^5.0.11.1",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/fieldtype-richtext": "^5.0.11.1",
+        "se7enxweb/rest": "^5.0.11.1",
+        "se7enxweb/synergy": "~7.4.28"
     },
     "require-dev": {
-        "ibexa/code-style": "~2.3.1",
-        "ibexa/content-forms": "~5.0.x-dev",
-        "ibexa/design-engine": "~5.0.x-dev",
-        "ibexa/doctrine-migrations": "~5.0.x-dev",
-        "ibexa/doctrine-schema": "~5.0.x-dev",
-        "ibexa/http-cache": "~5.0.x-dev",
-        "ibexa/notifications": "~5.0.x-dev",
-        "ibexa/rector": "~5.0.x-dev",
-        "ibexa/search": "~5.0.x-dev",
-        "ibexa/twig-components": "~5.0.x-dev",
-        "ibexa/user": "~5.0.x-dev",
         "mikey179/vfsstream": "^1.6",
         "overblog/graphiql-bundle": "^1.0",
         "phpspec/phpspec": "^7.1 || ^8.0",
@@ -51,6 +34,17 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpunit/phpunit": "^9.6",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/content-forms": "^5.0.11.1",
+        "se7enxweb/design-engine": "^5.0.11.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/http-cache": "^5.0.11.1",
+        "se7enxweb/notifications": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
+        "se7enxweb/search": "^5.0.11.1",
+        "se7enxweb/twig-components": "^5.0.11.1",
+        "se7enxweb/user": "^5.0.11.1",
         "symfony/phpunit-bridge": "^7.4"
     },
     "autoload": {
