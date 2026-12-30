@@ -2,7 +2,7 @@
     "name": "se7enxweb/graphql",
     "description": "GraphQL server for Ibexa",
     "type": "ibexa-bundle",
-    "license": "(GPL-2.0-only or proprietary)",
+    "license": "GPL-2.0-or-later",
     "authors": [
         {
             "name": "Bertrand Dunogier",
@@ -42,7 +42,6 @@
         "ibexa/doctrine-schema": "~6.0.x-dev",
         "ibexa/http-cache": "~6.0.x-dev",
         "ibexa/notifications": "~6.0.x-dev",
-        "ibexa/phpstan": "~6.0.x-dev",
         "ibexa/rector": "~6.0.x-dev",
         "ibexa/search": "~6.0.x-dev",
         "ibexa/twig-components": "~6.0.x-dev",
